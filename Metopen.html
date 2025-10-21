@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis: Metodologi Pengembangan Perangkat Lunak</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .flow-arrow::after {
+            content: '→';
+            font-size: 2rem;
+            line-height: 1;
+            color: #F2B705;
+            margin: 0 0.5rem;
+        }
+        .flow-arrow-down::after {
+            content: '↓';
+            font-size: 2rem;
+            line-height: 1;
+            color: #F2B705;
+            margin: 0.5rem 0;
+        }
+        .spiral-quadrant {
+            border: 2px solid #F2B705;
+            flex: 1 1 45%;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-[#772D8B] uppercase tracking-wide">Membedah Metodologi SDLC</h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">Panduan visual untuk memilih kerangka kerja pengembangan perangkat lunak yang tepat, dari model Preskriptif yang terstruktur hingga Agile yang adaptif.</p>
+        </header>
+
+        <main>
+            <section id="philosophies" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#00A6A6]">Dua Filosofi Utama</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-l-8 border-[#F27405]">
+                        <h3 class="text-2xl font-bold mb-3">📈 Preskriptif (Tradisional)</h3>
+                        <p>Pendekatan prediktif yang mendefinisikan alur kerja secara rinci di awal. Tujuannya adalah struktur, keteraturan, dan meminimalkan ketidakpastian melalui perencanaan yang matang.</p>
+                        <p class="mt-2 font-semibold">Ciri Khas: Sekuensial, Dokumentasi Komprehensif, Perubahan Sulit.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-l-8 border-[#00A6A6]">
+                        <h3 class="text-2xl font-bold mb-3">🚀 Agile (Lincah)</h3>
+                        <p>Pendekatan adaptif yang merespons perubahan dengan cepat melalui siklus pengembangan pendek (iterasi). Tujuannya adalah kepuasan pelanggan dan pengiriman perangkat lunak secara bertahap.</p>
+                        <p class="mt-2 font-semibold">Ciri Khas: Iteratif, Kolaborasi Tim, Fleksibilitas Tinggi.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="prescriptive-models" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#F27405]">Mendalami Model Preskriptif</h2>
+                <div class="space-y-12">
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-4">Model Waterfall: Alur Sekuensial</h3>
+                        <p class="mb-6 text-gray-600">Metodologi paling klasik, di mana setiap fase harus selesai sebelum fase berikutnya dimulai. Cocok untuk proyek dengan kebutuhan yang sangat jelas dan tidak akan berubah.</p>
+                        <div class="flex flex-col md:flex-row items-center justify-center text-center flex-wrap">
+                            <div class="p-3 bg-gray-50 rounded-lg m-2 font-semibold">1. Kebutuhan</div>
+                            <div class="flow-arrow hidden md:block"></div> <div class="flow-arrow-down md:hidden mx-auto"></div>
+                            <div class="p-3 bg-gray-50 rounded-lg m-2 font-semibold">2. Desain</div>
+                            <div class="flow-arrow hidden md:block"></div> <div class="flow-arrow-down md:hidden mx-auto"></div>
+                            <div class="p-3 bg-gray-50 rounded-lg m-2 font-semibold">3. Implementasi</div>
+                            <div class="flow-arrow hidden md:block"></div> <div class="flow-arrow-down md:hidden mx-auto"></div>
+                            <div class="p-3 bg-gray-50 rounded-lg m-2 font-semibold">4. Pengujian</div>
+                            <div class="flow-arrow hidden md:block"></div> <div class="flow-arrow-down md:hidden mx-auto"></div>
+                            <div class="p-3 bg-gray-50 rounded-lg m-2 font-semibold">5. Penerapan</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-4">Model Spiral: Berbasis Risiko</h3>
+                         <p class="mb-6 text-gray-600">Menggabungkan iterasi dengan kontrol sistematik dari Waterfall, dengan penekanan kuat pada analisis risiko di setiap siklus. Ideal untuk proyek besar dan kompleks.</p>
+                        <div class="flex flex-wrap justify-center items-center gap-4 text-center">
+                           <div class="spiral-quadrant p-4 rounded-lg m-2">
+                                <h4 class="font-bold">1. Tentukan Tujuan</h4>
+                                <p class="text-sm">Identifikasi tujuan, alternatif & batasan.</p>
+                            </div>
+                           <div class="spiral-quadrant p-4 rounded-lg m-2">
+                                <h4 class="font-bold">2. Analisis Risiko</h4>
+                                <p class="text-sm">Evaluasi alternatif dan buat prototipe.</p>
+                            </div>
+                           <div class="spiral-quadrant p-4 rounded-lg m-2">
+                                <h4 class="font-bold">3. Pengembangan</h4>
+                                <p class="text-sm">Kembangkan dan verifikasi produk level berikutnya.</p>
+                            </div>
+                           <div class="spiral-quadrant p-4 rounded-lg m-2">
+                                <h4 class="font-bold">4. Rencana Berikutnya</h4>
+                                <p class="text-sm">Rencanakan fase atau siklus selanjutnya.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="agile-models" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#00A6A6]">Mengenal Dunia Agile</h2>
+                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-4">Scrum: Kerangka Kerja Iteratif</h3>
+                        <p class="mb-6 text-gray-600">Pekerjaan dipecah menjadi siklus pendek yang disebut "Sprint" (2-4 minggu) untuk menghasilkan bagian fungsional dari produk secara bertahap dan mengumpulkan umpan balik.</p>
+                        <div class="border-2 border-dashed border-[#00A6A6] rounded-2xl p-6">
+                            <div class="text-center font-bold text-lg mb-4">Siklus Sprint</div>
+                            <div class="flex flex-col md:flex-row items-center justify-center text-center flex-wrap">
+                                <div class="p-3 bg-cyan-50 rounded-lg m-2">Sprint Planning</div>
+                                <div class="flow-arrow hidden md:block"></div> <div class="flow-arrow-down md:hidden mx-auto"></div>
+                                <div class="p-3 bg-cyan-50 rounded-lg m-2">Daily Scrum</div>
+                                <div class="flow-arrow hidden md:block"></div> <div class="flow-arrow-down md:hidden mx-auto"></div>
+                                <div class="p-3 bg-cyan-50 rounded-lg m-2">Sprint Review</div>
+                                <div class="flow-arrow hidden md:block"></div> <div class="flow-arrow-down md:hidden mx-auto"></div>
+                                <div class="p-3 bg-cyan-50 rounded-lg m-2">Retrospective</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-4">Extreme Programming (XP): Fokus pada Kualitas Teknis</h3>
+                        <p class="mb-6 text-gray-600">Menekankan praktik rekayasa perangkat lunak yang solid untuk menghasilkan kode berkualitas tinggi. Nilai intinya adalah komunikasi, kesederhanaan, umpan balik, dan keberanian.</p>
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="p-3 bg-cyan-50 rounded-lg">✓ Pair Programming</div>
+                            <div class="p-3 bg-cyan-50 rounded-lg">✓ Test-Driven Dev</div>
+                            <div class="p-3 bg-cyan-50 rounded-lg">✓ Continuous Integration</div>
+                            <div class="p-3 bg-cyan-50 rounded-lg">✓ Small Releases</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="comparison" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-2 text-[#772D8B]">Perbandingan Metodologi</h2>
+                 <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Setiap metodologi memiliki kekuatan unik. Visualisasi berikut membantu membandingkan mereka berdasarkan kriteria kunci.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold text-center mb-4">Tingkat Fleksibilitas Terhadap Perubahan</h3>
+                        <div class="chart-container">
+                            <canvas id="flexibilityChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold text-center mb-4">Keterlibatan Klien Selama Proyek</h3>
+                        <div class="chart-container">
+                            <canvas id="clientInvolvementChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg lg:col-span-2">
+                        <h3 class="text-xl font-bold text-center mb-4">Keseimbangan Antara Penanganan Risiko & Kecepatan Pengiriman</h3>
+                         <div class="chart-container">
+                            <canvas id="riskSpeedChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="decision-guide" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#00A6A6]">Bagaimana Memilih Model yang Tepat?</h2>
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg max-w-4xl mx-auto">
+                    <div class="space-y-6">
+                        <div class="flex flex-col md:flex-row items-start">
+                            <div class="bg-gray-100 p-3 rounded-lg font-semibold min-w-[250px] text-center md:text-left">1. Apakah kebutuhan Anda sangat jelas & stabil?</div>
+                            <div class="flex items-center mt-2 md:mt-0 md:ml-4">
+                                <span class="font-bold text-green-600 mr-2">YA →</span>
+                                <span class="bg-green-100 text-green-800 p-2 rounded-lg">Pertimbangkan <strong class="font-extrabold">Waterfall</strong>.</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-start">
+                             <div class="bg-gray-100 p-3 rounded-lg font-semibold min-w-[250px] text-center md:text-left">2. Apakah kebutuhan belum jelas & perlu validasi UI/UX?</div>
+                            <div class="flex items-center mt-2 md:mt-0 md:ml-4">
+                                <span class="font-bold text-green-600 mr-2">YA →</span>
+                                <span class="bg-green-100 text-green-800 p-2 rounded-lg">Gunakan <strong class="font-extrabold">Prototyping</strong>.</span>
+                            </div>
+                        </div>
+                         <div class="flex flex-col md:flex-row items-start">
+                             <div class="bg-gray-100 p-3 rounded-lg font-semibold min-w-[250px] text-center md:text-left">3. Apakah proyeknya besar, kompleks, dan berisiko tinggi?</div>
+                            <div class="flex items-center mt-2 md:mt-0 md:ml-4">
+                                <span class="font-bold text-green-600 mr-2">YA →</span>
+                                <span class="bg-green-100 text-green-800 p-2 rounded-lg">Model <strong class="font-extrabold">Spiral</strong> atau <strong class="font-extrabold">Unified Process</strong> cocok.</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-start">
+                             <div class="bg-gray-100 p-3 rounded-lg font-semibold min-w-[250px] text-center md:text-left">4. Apakah Anda butuh respon cepat terhadap perubahan pasar?</div>
+                            <div class="flex items-center mt-2 md:mt-0 md:ml-4">
+                                <span class="font-bold text-green-600 mr-2">YA →</span>
+                                <span class="bg-green-100 text-green-800 p-2 rounded-lg">Pilih <strong class="font-extrabold">Scrum</strong> atau <strong class="font-extrabold">XP</strong>.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="text-center mt-12 pt-8 border-t border-gray-300">
+            <p class="text-gray-600">Infografis ini dibuat berdasarkan buku "Software Engineering: A Practitioner's Approach".</p>
+            <p class="text-sm text-gray-500 mt-2">Desain dan Visualisasi Data oleh Canvas Infographics.</p>
+        </footer>
+    </div>
+
+    <script>
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) return label;
+            
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const commonChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: {
+                            size: 14,
+                            family: 'Inter'
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: '#1f2937',
+                    titleFont: { size: 16, weight: 'bold', family: 'Inter' },
+                    bodyFont: { size: 14, family: 'Inter' },
+                    padding: 12,
+                    cornerRadius: 8
+                }
+            },
+            scales: {
+                 x: {
+                    ticks: {
+                        font: {
+                           family: 'Inter'
+                        }
+                    }
+                },
+                y: {
+                    ticks: {
+                        font: {
+                           family: 'Inter'
+                        }
+                    }
+                }
+            }
+        };
+
+        const palette = {
+            purple: '#772D8B',
+            cyan: '#00A6A6',
+            orange: '#F27405',
+            yellow: '#F2B705',
+            darkOrange: '#F28F38',
+            lightCyan: 'rgba(0, 166, 166, 0.6)',
+            lightPurple: 'rgba(119, 45, 139, 0.6)'
+        };
+
+        const methodologyLabels = ['Waterfall', 'Prototyping', 'Spiral', 'Unified Process', ['Extreme', 'Programming (XP)'], 'Scrum'];
+        
+        const flexibilityData = {
+            labels: methodologyLabels,
+            datasets: [{
+                label: 'Tingkat Fleksibilitas',
+                data: [1, 4, 4, 3.5, 5, 5],
+                backgroundColor: [palette.lightPurple, palette.lightCyan, palette.lightCyan, palette.lightPurple, palette.cyan, palette.cyan],
+                borderColor: [palette.purple, palette.cyan, palette.cyan, palette.purple, palette.cyan, palette.cyan],
+                borderWidth: 2
+            }]
+        };
+
+        new Chart(document.getElementById('flexibilityChart'), {
+            type: 'bar',
+            data: flexibilityData,
+            options: {
+                ...commonChartOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 5,
+                        title: { display: true, text: '1 (Rendah) - 5 (Sangat Tinggi)' }
+                    }
+                },
+                plugins: { ...commonChartOptions.plugins, legend: { display: false } }
+            }
+        });
+
+        const clientInvolvementData = {
+            labels: methodologyLabels,
+            datasets: [{
+                label: 'Keterlibatan Klien',
+                data: [1, 5, 4, 3, 5, 5],
+                backgroundColor: [palette.lightPurple, palette.lightCyan, palette.lightPurple, palette.lightPurple, palette.cyan, palette.cyan],
+                borderColor: [palette.purple, palette.cyan, palette.purple, palette.purple, palette.cyan, palette.cyan],
+                borderWidth: 2
+            }]
+        };
+
+        new Chart(document.getElementById('clientInvolvementChart'), {
+            type: 'bar',
+            data: clientInvolvementData,
+            options: {
+                ...commonChartOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 5,
+                        title: { display: true, text: '1 (Rendah) - 5 (Sangat Tinggi)' }
+                    }
+                },
+                plugins: { ...commonChartOptions.plugins, legend: { display: false } }
+            }
+        });
+
+        const riskSpeedData = {
+            datasets: [
+            {
+                label: 'Waterfall',
+                data: [{ x: 1, y: 1, r: 10 }],
+                backgroundColor: palette.purple,
+            },
+            {
+                label: 'Prototyping',
+                data: [{ x: 3, y: 4, r: 15 }],
+                 backgroundColor: palette.cyan,
+            },
+            {
+                label: 'Spiral',
+                data: [{ x: 5, y: 3, r: 25 }],
+                 backgroundColor: palette.orange,
+            },
+             {
+                label: 'Unified Process',
+                data: [{ x: 4, y: 3, r: 25 }],
+                 backgroundColor: palette.darkOrange,
+            },
+            {
+                label: 'Extreme Programming (XP)',
+                data: [{ x: 4, y: 5, r: 20 }],
+                 backgroundColor: palette.yellow,
+            },
+            {
+                label: 'Scrum',
+                data: [{ x: 4, y: 5, r: 20 }],
+                 backgroundColor: palette.cyan,
+            }
+            ]
+        };
+
+        new Chart(document.getElementById('riskSpeedChart'), {
+            type: 'bubble',
+            data: riskSpeedData,
+            options: {
+                ...commonChartOptions,
+                scales: {
+                    x: {
+                        min: 0,
+                        max: 5.5,
+                        title: { display: true, text: 'Kemampuan Penanganan Risiko →' }
+                    },
+                    y: {
+                        min: 0,
+                        max: 5.5,
+                        title: { display: true, text: 'Kecepatan Pengiriman Awal →' }
+                    }
+                },
+                plugins: {
+                    ...commonChartOptions.plugins,
+                    tooltip: {
+                         ...commonChartOptions.plugins.tooltip,
+                         callbacks: {
+                            label: function(context) {
+                                const label = context.dataset.label || '';
+                                return `${label}: (Risiko: ${context.parsed.x}, Kecepatan: ${context.parsed.y})`;
+                            }
+                         }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
